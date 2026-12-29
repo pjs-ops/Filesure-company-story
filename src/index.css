@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: #070709;
+    color: #F5F2EB;
+  }
+}
+
+.font-cinema {
+  font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cinemaLineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes maskReveal {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinemaFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spotlightDrift {
+  0%, 100% {
+    opacity: 0.38;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate3d(4%, 2%, 0) scale(1.06);
+  }
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-cinema-line {
+  transform-origin: left center;
+  animation: cinemaLineDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.animate-mask-reveal {
+  animation: maskReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cinema-fade {
+  animation: cinemaFade 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spotlight {
+  animation: spotlightDrift 14s ease-in-out infinite;
+}
+
+.animate-dust {
+  animation: dustFloat 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-cinema-line,
+  .animate-mask-reveal,
+  .animate-cinema-fade,
+  .animate-spotlight,
+  .animate-dust {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
