@@ -4,7 +4,7 @@ An interactive corporate filing story built for the FileSure take-home assignmen
 
 > **Sample Data Notice:** As noted in `filings.json`, the company and every figure in the dataset are fictional and created for this assignment.
 >
-> **Live Deployment:** _Add your deployed Vercel / GitHub Pages URL here._
+> **Live Application:** [https://filesure-company-story-taupe.vercel.app/](https://filesure-company-story-taupe.vercel.app/)
 
 ---
 
@@ -14,6 +14,7 @@ An interactive corporate filing story built for the FileSure take-home assignmen
 - [2. About the Company](#2-about-the-company)
 - [3. Project Features (The Five Chapters)](#3-project-features-the-five-chapters)
 - [4. Interactive Features](#4-interactive-features)
+- [Application Screenshots](#application-screenshots)
 - [5. Technology Stack](#5-technology-stack)
 - [6. Project Structure](#6-project-structure)
 - [7. Data Processing](#7-data-processing)
@@ -64,6 +65,35 @@ The application is organized into five sequential chapters:
   - *Multi-Year Comparison Chart:* A Recharts `ComposedChart` pairing annual revenue bars with a net profit line, zero-baseline reference line, and custom tooltips showing filing IDs and filing dates.
 - **Filing Archive Filters:** Chapter IV supports filtering records by `All`, `Accounts`, `Governance`, `Financing`, and `Flagged`, along with a checkbox to show or hide `duplicate` and `superseded` records.
 - **Story Lens (`storyLens.ts`):** Connects the selected financial year to its reported revenue, profit, net margin, plain-English factual summary, filing IDs, original-vs-revised comparison (`S1166` vs. `S1171` in `FY 2021-22`), and unverified alternative unit reading (`S1239` in `FY 2023-24`).
+
+---
+
+## Application Screenshots
+
+### 1. Opening Credits
+Title sequence introducing *The Rise & The Record* for Tarangini Packaging Private Limited (`2016`).
+
+![Opening Credits](docs/screenshots/01-opening-credits.png)
+
+### 2. Birth of a Company
+July 2016 incorporation details, ₹1.00 L initial capital, original directors, and FY 2016–17 baseline (`S1001`, `S1014`, `S1015`).
+
+![Birth of a Company](docs/screenshots/02-birth.png)
+
+### 3. Financial Journey
+Interactive nine-year revenue silhouette, year selector, Story Lens context, and `S1171` vs. `S1166` revised accounts comparison.
+
+![Financial Journey](docs/screenshots/03-financial-journey.png)
+
+### 4. Investigative Evidence Archive (Records)
+Filterable source filing cards (`S1001`–`S1266`) with duplicate (`S1081`) and chronology (`S1190`) indicators.
+
+![Records](docs/screenshots/04-records.png)
+
+### 5. Final Revelation
+Closing summary (*"GROWTH. CHANGE. UNCERTAINTY."*) with options to revisit the filing evidence or replay the opening credits.
+
+![Final Revelation](docs/screenshots/05-final-revelation.png)
 
 ---
 
