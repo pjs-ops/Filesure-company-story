@@ -84,7 +84,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setIntroCompleted(false)}
-              className="font-mono-code text-xs font-semibold tracking-widest text-[#C88D55] uppercase hover:text-[#DDA16B]"
+              className="font-mono-code truncate text-[11px] font-semibold tracking-widest text-[#C88D55] uppercase hover:text-[#DDA16B] sm:text-xs"
             >
               FileSure · The Rise &amp; The Record
             </button>
@@ -115,7 +115,7 @@ export function App() {
           </div>
 
           <div
-            className="inline-flex rounded border border-[#262830] bg-[#101114] p-0.5 text-xs font-medium"
+            className="inline-flex shrink-0 rounded border border-[#262830] bg-[#101114] p-0.5 text-xs font-medium"
             role="group"
             aria-label="Display currency unit"
           >
@@ -143,6 +143,28 @@ export function App() {
             </button>
           </div>
         </div>
+
+        {/* Mobile Chapter Navigation */}
+        <nav
+          aria-label="Mobile documentary chapters"
+          className="flex items-center gap-4 overflow-x-auto border-t border-[#1E2028] px-5 py-2 text-[11px] font-medium text-[#78736A] md:hidden"
+        >
+          <a href="#chapter-birth" className="shrink-0 transition-colors hover:text-[#F5F2EB]">
+            II. 2016 Birth
+          </a>
+          <a
+            href="#chapter-financial-journey"
+            className="shrink-0 transition-colors hover:text-[#F5F2EB]"
+          >
+            III. Journey
+          </a>
+          <a href="#chapter-records" className="shrink-0 transition-colors hover:text-[#F5F2EB]">
+            IV. Records
+          </a>
+          <a href="#chapter-revelation" className="shrink-0 transition-colors hover:text-[#F5F2EB]">
+            V. Revelation
+          </a>
+        </nav>
       </header>
 
       <main>

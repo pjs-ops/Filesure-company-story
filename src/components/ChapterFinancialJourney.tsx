@@ -97,8 +97,15 @@ export function ChapterFinancialJourney({
     }
   };
 
-  const { row, headline, factualSummary, activeAccounts, supersededAccounts, alternativeReading } =
-    lens;
+  const {
+    row,
+    headline,
+    factualSummary,
+    normalizationNotes,
+    activeAccounts,
+    supersededAccounts,
+    alternativeReading,
+  } = lens;
 
   return (
     <section
@@ -153,6 +160,33 @@ export function ChapterFinancialJourney({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
+        </div>
+
+        {/* Quick Year Selector Strip (Touch-Friendly for Mobile & Tablet) */}
+        <div
+          className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0"
+          role="tablist"
+          aria-label="Select financial year"
+        >
+          {rows.map((r) => {
+            const isSelected = r.financialYear === selectedFy;
+            return (
+              <button
+                key={r.financialYear}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => onSelectFy(r.financialYear)}
+                className={`font-mono-code shrink-0 rounded border px-2.5 py-1.5 text-xs transition-colors tabular-nums ${
+                  isSelected
+                    ? 'border-[#C88D55] bg-[#18191E] font-semibold text-[#F5F2EB]'
+                    : 'border-[#262830] bg-[#101114] text-[#78736A] hover:border-[#3E404A] hover:text-[#F5F2EB]'
+                }`}
+              >
+                {r.financialYear}
+              </button>
+            );
+          })}
         </div>
 
         {/* Oversized Animated Financial Typography Stage */}
@@ -274,6 +308,19 @@ export function ChapterFinancialJourney({
                 <p className="mt-1 leading-relaxed text-[#B5B0A6]">
                   {alternativeReading.note}
                 </p>
+              </div>
+            )}
+
+            {normalizationNotes.length > 0 && (
+              <div className="rounded border border-[#262830] bg-[#070709] p-3.5 text-xs text-[#B5B0A6]">
+                <div className="font-mono-code text-[10px] tracking-wider text-[#78736A] uppercase">
+                  Data Handling Note
+                </div>
+                <ul className="mt-1.5 space-y-1">
+                  {normalizationNotes.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>

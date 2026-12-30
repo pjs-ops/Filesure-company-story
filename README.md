@@ -3,6 +3,8 @@
 An interactive corporate filing story built for the FileSure take-home assignment, tracing the statutory history of **Tarangini Packaging Private Limited** from its 2016 incorporation through nine financial years.
 
 > **Sample Data Notice:** As noted in `filings.json`, the company and every figure in the dataset are fictional and created for this assignment.
+>
+> **Live Deployment:** _Add your deployed Vercel / GitHub Pages URL here._
 
 ---
 
